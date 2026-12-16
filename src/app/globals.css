@@ -1,26 +1,327 @@
 @import "tailwindcss";
 
+/* ========================================
+   DESIGN TOKENS
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    color-scheme: light;
+
+    /* Backgrounds */
+    --bg-primary: #f3f4f9;
+    --bg-secondary: #e8eaf5;
+    --bg-surface: rgba(255, 255, 255, 0.62);
+
+    /* Text */
+    --text-primary: #0d0f14;
+    --text-secondary: #525866;
+
+    /* Brand */
+    --color-accent: #0038ff;
+    --color-accent-hover: #0022b8;
+
+    /* Borders & effects */
+    --border-subtle: rgba(13, 15, 20, 0.08);
+    --border-default: rgba(13, 15, 20, 0.12);
+    --border-strong: rgba(13, 15, 20, 0.18);
+    --border-accent: rgba(0, 56, 255, 0.35);
+
+    /* Decorative effects */
+    --grid-line: rgba(13, 15, 20, 0.065);
+    --glass-border: rgba(255, 255, 255, 0.85);
+
+    /* Glass Effects */
+    --glass-blur-value: 22px;
+
+    /* Shadows */
+    --shadow-soft-value: 0 20px 50px -15px rgba(13, 18, 45, 0.07);
+    --shadow-glass-value: 0 24px 48px -16px rgba(0, 28, 128, 0.09);
+    --shadow-medium-value: 0 16px 40px -12px rgba(13, 18, 45, 0.1);
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 400ms;
+
+    /* Layout */
+    --container-width: 1280px;
+    --container-padding: clamp(20px, 3vw, 40px);
+
+    /* Section spacing */
+    --section-spacing: 120px;
+    --section-spacing-tablet: 88px;
+    --section-spacing-mobile: 64px;
+
+    /* Grid spacing */
+    --grid-gap: 32px;
+    --grid-gap-mobile: 20px;
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+
+    /* Easing */
+    --ease-standard-value: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter-value: cubic-bezier(0, 0, 0.2, 1);
+    --ease-exit-value: cubic-bezier(0.4, 0, 1, 1);
+
+    /* Hover & Interaction */
+    --hover-lift: 4px;
+    --hover-scale: 1.02;
+    --hover-opacity: 0.75;
+
+    /* Focus */
+    --focus-ring-color: rgba(0, 56, 255, 0.55);
+    --focus-ring-width: 3px;
+    --focus-ring-offset: 3px;
 }
+
+/* ========================================
+   TAILWIND THEME
+======================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    /* Colors */
+    --color-background: var(--bg-primary);
+    --color-foreground: var(--text-primary);
+    --color-surface: var(--bg-surface);
+    --color-secondary: var(--bg-secondary);
+
+    --color-primary: var(--color-accent);
+    --color-primary-hover: var(--color-accent-hover);
+
+    --color-muted: var(--text-secondary);
+    --color-border: var(--border-default);
+    --color-border-subtle: var(--border-subtle);
+    --color-border-strong: var(--border-strong);
+    --color-border-accent: var(--border-accent);
+
+    /* Fonts */
+    --font-sans: var(--font-inter);
+    --font-display: var(--font-plus-jakarta);
+    --font-mono: var(--font-jetbrains);
+
+    /* Typography */
+    --tracking-wide-tech: 0.22em;
+
+    /* Hero */
+    --text-hero: clamp(48px, 8vw, 100px);
+    --text-hero--line-height: 0.98;
+    --text-hero--letter-spacing: -0.055em;
+
+    /* Headings */
+    --text-h1: clamp(40px, 5vw, 60px);
+    --text-h1--line-height: 1.1;
+    --text-h1--letter-spacing: -0.045em;
+
+    --text-h2: clamp(32px, 4vw, 45px);
+    --text-h2--line-height: 1.15;
+    --text-h2--letter-spacing: -0.035em;
+
+    --text-h3: 26px;
+    --text-h3--line-height: 1.25;
+    --text-h3--letter-spacing: -0.02em;
+
+    /* Body */
+    --text-body-lg: 20px;
+    --text-body-lg--line-height: 1.6;
+
+    --text-body: 16px;
+    --text-body--line-height: 1.6;
+
+    --text-small: 14px;
+    --text-small--line-height: 1.5;
+
+    /* Technical labels */
+    --text-caption: 12px;
+    --text-caption--line-height: 1.4;
+    --text-caption--letter-spacing: 0.08em;
+
+    /* Shadows */
+    --shadow-soft: var(--shadow-soft-value);
+    --shadow-medium: var(--shadow-medium-value);
+    --shadow-glass: var(--shadow-glass-value);
+
+    /* Motion */
+    --transition-fast: var(--duration-fast);
+    --transition-normal: var(--duration-normal);
+    --transition-slow: var(--duration-slow);
+
+    /* Easing */
+    --ease-standard: var(--ease-standard-value);
+    --ease-enter: var(--ease-enter-value);
+    --ease-exit: var(--ease-exit-value);
+
+    /* Hover & Interaction */
+    --translate-hover-lift: var(--hover-lift);
+    --scale-hover: var(--hover-scale);
+
+    /* Glass Effects */
+    --blur-glass: var(--glass-blur-value);
+
+    /* Focus */
+    --color-focus-ring: var(--focus-ring-color);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   BASE STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-inter), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--color-accent);
+    color: #ffffff;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ========================================
+   GLOBAL UTILITIES
+======================================== */
+
+.container-site {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.section-spacing {
+    padding-block: var(--section-spacing);
+}
+
+.architectural-grid {
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 120px 120px;
+}
+
+.glass-panel {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(244, 246, 253, 0.46) 100%
+    );
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        var(--shadow-soft),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(var(--glass-blur-value));
+    -webkit-backdrop-filter: blur(var(--glass-blur-value));
+}
+
+.hero-atmosphere {
+    background:
+        radial-gradient(
+            circle at 74% 46%,
+            rgba(0, 56, 255, 0.14) 0%,
+            rgba(164, 178, 255, 0.12) 28%,
+            transparent 64%
+        ),
+        radial-gradient(
+            circle at 18% 20%,
+            rgba(255, 255, 255, 0.92) 0%,
+            rgba(235, 237, 247, 0.4) 55%,
+            rgba(243, 244, 249, 0.95) 100%
+        ),
+        linear-gradient(135deg, #f6f7fb 0%, #eceef7 52%, #e6e9f6 100%);
+}
+
+/* Accessible Focus */
+:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+select:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(13, 15, 20, 0.22);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1023px) {
+    .section-spacing {
+        padding-block: var(--section-spacing-tablet);
+    }
+}
+
+@media (max-width: 639px) {
+    .architectural-grid {
+        background-size: 80px 80px;
+    }
+
+    .section-spacing {
+        padding-block: var(--section-spacing-mobile);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
