@@ -5,7 +5,7 @@ export default function HeroSection() {
     return (
         <section
             aria-labelledby="hero-title"
-            className="relative isolate overflow-hidden hero-atmosphere min-h-screen"
+            className="relative isolate overflow-hidden hero-atmosphere min-h-screen pt-35"
         >
             {/* Background */}
             <div
@@ -73,7 +73,7 @@ export default function HeroSection() {
             {/* Decorative Mountain */}
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 w-[340px] sm:w-[540px] lg:w-[760px] h-[140px] sm:h-[210px] lg:h-[255px] z-10 select-none max-[580px]:h-[90px]"
+                className="pointer-events-none absolute bottom-0 left-0 w-[340px] sm:w-[540px] lg:w-[760px] h-[90px] lg:h-[150px] z-10 select-none max-[580px]:h-[90px]"
             >
                 <svg
                     viewBox="0 0 820 280"
