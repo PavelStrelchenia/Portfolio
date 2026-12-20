@@ -1,197 +1,111 @@
 import Container from "@/components/layout/container";
 import Link from "next/link";
+import HeroVisual from "./hero-visual";
 
 export default function HeroSection() {
     return (
         <section
+            id="hero"
             aria-labelledby="hero-title"
-            className="relative isolate overflow-hidden hero-atmosphere min-h-screen pt-35"
+            className="relative isolate min-h-screen overflow-hidden bg-background pb-28 pt-28 sm:pt-32 lg:pt-35"
         >
-            {/* Background */}
+            {/* Architectural background grid */}
             <div
                 aria-hidden="true"
-                className="absolute inset-0 pointer-events-none z-0"
+                className="pointer-events-none absolute inset-0 z-0"
             >
-                <div className="architectural-grid absolute inset-0 opacity-85"></div>
-
-                <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full blur-3xl bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.3)_0%,rgba(99,102,241,0.18)_40%,transparent_70%)]"></div>
+                <div className="architectural-grid absolute inset-0 opacity-85" />
             </div>
 
-            <Container className="relative z-20">
-                {/* Main Content */}
-                <div className="flex flex-col gap-8">
-                    {/* Hero content */}
-                    <p className="text-caption text-foreground opacity-85 font-mono">
-                        JUNIOR FRONTEND DEVELOPER
-                    </p>
+            {/* Desktop workflow visual */}
+            <div className="pointer-events-none absolute bottom-24 right-11 top-35 z-10 hidden w-[48%] lg:block">
+                <div className="pointer-events-auto absolute inset-0">
+                    <HeroVisual />
+                </div>
+            </div>
 
-                    <h1
-                        id="hero-title"
-                        className="text-foreground text-hero font-display font-extrabold leading-[0.94]"
-                    >
-                        <span className="inline-flex items-center gap-4 sm:gap-6">
-                            Pavel
-                            <svg
-                                aria-hidden="true"
-                                className="w-7 h-7 sm:w-9 sm:h-9 text-primary shrink-0 -mt-1"
-                                viewBox="0 0 36 36"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                            >
-                                <line x1="18" y1="2" x2="18" y2="34" />
-                                <line x1="2" y1="18" x2="34" y2="18" />
-                                <line x1="6.7" y1="6.7" x2="29.3" y2="29.3" />
-                                <line x1="29.3" y1="6.7" x2="6.7" y2="29.3" />
-                            </svg>
-                        </span>
+            {/* Hero introduction */}
+            <div className="pointer-events-none relative z-20">
+                <Container>
+                    <div className="pointer-events-auto flex w-fit max-w-full flex-col items-start gap-6 sm:gap-8">
+                        <p className="font-mono text-[10px] tracking-[0.16em] text-foreground/85 sm:text-caption sm:tracking-[0.08em]">
+                            JUNIOR FRONTEND DEVELOPER
+                        </p>
 
-                        <span className="block mt-1">Strelchenya</span>
-                    </h1>
+                        <h1
+                            id="hero-title"
+                            className="max-w-full font-display text-[clamp(2.65rem,10.5vw,6.25rem)] font-extrabold leading-[0.94] tracking-[-0.06em] text-foreground"
+                        >
+                            <span className="inline-flex items-center gap-3 sm:gap-5">
+                                Pavel
+                                <svg
+                                    aria-hidden="true"
+                                    className="-mt-1 h-6 w-6 shrink-0 text-primary sm:h-9 sm:w-9"
+                                    viewBox="0 0 36 36"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                >
+                                    <line x1="18" y1="2" x2="18" y2="34" />
+                                    <line x1="2" y1="18" x2="34" y2="18" />
+                                    <line x1="6.7" y1="6.7" x2="29.3" y2="29.3" />
+                                    <line x1="29.3" y1="6.7" x2="6.7" y2="29.3" />
+                                </svg>
+                            </span>
+                            <span className="mt-1 block whitespace-nowrap">
+                                Strelchenya
+                            </span>
+                        </h1>
 
-                    <p className="text-small text-foreground opacity-85 font-mono max-w-[400px]">
-                        I craft fast, scalable and user-friendly web
-                        applications with modern technologies.
-                    </p>
+                        <p className="mt-1 max-w-[400px] font-mono text-[13px] leading-relaxed text-foreground/85 sm:text-small">
+                            I craft fast, scalable and user-friendly web
+                            applications with modern technologies.
+                        </p>
 
+                        <Link
+                            href="/"
+                            className="group mt-2 inline-flex min-h-14 w-fit items-center gap-4 font-display text-sm text-foreground transition-colors duration-300 hover:text-primary sm:mt-4 sm:gap-5 sm:text-body"
+                        >
+                            <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2860ff_0%,#1742d4_55%,#0b2a9e_100%)] text-white shadow-[0_8px_24px_-5px_rgba(40,96,255,0.45)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_18px_4px_rgba(40,96,255,0.28),0_12px_30px_-5px_rgba(40,96,255,0.55)] sm:size-14">
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="size-5 transition-transform duration-300 group-hover:translate-x-1"
+                                >
+                                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                                </svg>
+                            </span>
+                            Explore my CV
+                        </Link>
+                    </div>
+                </Container>
+            </div>
+
+            {/* Stacked workflow visual for mobile and tablet */}
+            <div className="relative z-10 mt-12 h-[470px] w-full sm:mt-14 sm:h-[500px] lg:hidden">
+                <HeroVisual />
+            </div>
+
+            {/* Scroll indicator */}
+            <div className="pointer-events-none absolute bottom-5 left-0 right-0 z-20 sm:bottom-7">
+                <Container>
                     <Link
-                        href={"/"}
-                        className="text-body text-foreground font-display mt-10 inline-flex items-center gap-5"
+                        href="#about"
+                        className="pointer-events-auto group mx-auto flex w-fit items-center gap-3.5 focus:outline-none"
                     >
-                        <div className="w-14 h-14 bg-primary rounded-full"></div>
-                        Explore my CV
+                        <span className="flex h-[42px] w-6 items-start justify-center rounded-full border border-foreground/45 bg-white/35 pt-2.5 backdrop-blur-sm transition-colors group-hover:border-primary sm:h-[46px] sm:w-[26px]">
+                            <span className="h-1.5 w-1.5 animate-scroll-dot rounded-full bg-foreground/80 transition-colors group-hover:bg-primary" />
+                        </span>
+                        <span className="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors group-hover:text-primary sm:text-[10px] sm:tracking-[0.24em]">
+                            SCROLL DOWN
+                        </span>
                     </Link>
-                </div>
-
-                {/* Bottom Content */}
-                <div>
-                    {/* Scroll indicator */}
-                    {/* Tech Stack Dock */}
-                </div>
-            </Container>
-
-            {/* Decorative Mountain */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 w-[340px] sm:w-[540px] lg:w-[760px] h-[90px] lg:h-[150px] z-10 select-none max-[580px]:h-[90px]"
-            >
-                <svg
-                    viewBox="0 0 820 280"
-                    fill="none"
-                    className="w-full h-full"
-                    preserveAspectRatio="none"
-                >
-                    <defs>
-                        <linearGradient
-                            id="rockMain"
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="100%"
-                        >
-                            <stop offset="0%" stopColor="#3E424B" />
-                            <stop offset="28%" stopColor="#1B1D22" />
-                            <stop offset="72%" stopColor="#0C0D10" />
-                            <stop offset="100%" stopColor="#050608" />
-                        </linearGradient>
-
-                        <linearGradient
-                            id="rockFacetLight"
-                            x1="0%"
-                            y1="0%"
-                            x2="80%"
-                            y2="100%"
-                        >
-                            <stop
-                                offset="0%"
-                                stopColor="#9CA3AF"
-                                stopOpacity="0.85"
-                            />
-                            <stop
-                                offset="45%"
-                                stopColor="#4B5563"
-                                stopOpacity="0.55"
-                            />
-                            <stop
-                                offset="100%"
-                                stopColor="#111318"
-                                stopOpacity="0.1"
-                            />
-                        </linearGradient>
-
-                        <linearGradient
-                            id="rockRidgeHighlight"
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="35%"
-                        >
-                            <stop
-                                offset="0%"
-                                stopColor="#E5E7EB"
-                                stopOpacity="0.9"
-                            />
-                            <stop
-                                offset="55%"
-                                stopColor="#6B7280"
-                                stopOpacity="0.4"
-                            />
-                            <stop
-                                offset="100%"
-                                stopColor="#111318"
-                                stopOpacity="0"
-                            />
-                        </linearGradient>
-                    </defs>
-
-                    <polygon
-                        points="0,12 76,58 148,108 214,132 252,115 322,126 410,164 510,204 635,244 745,280 0,280"
-                        fill="url(#rockMain)"
-                    />
-
-                    <polygon
-                        points="0,12 76,58 54,118 0,95"
-                        fill="url(#rockFacetLight)"
-                    />
-
-                    <polygon
-                        points="76,58 148,108 112,155 54,118"
-                        fill="#14161B"
-                    />
-
-                    <polygon
-                        points="76,58 148,108 134,116 68,72"
-                        fill="url(#rockRidgeHighlight)"
-                    />
-
-                    <polygon
-                        points="252,115 322,126 296,178 218,164"
-                        fill="url(#rockFacetLight)"
-                        opacity="0.7"
-                    />
-
-                    <polygon
-                        points="322,126 410,164 368,215 296,178"
-                        fill="#0B0C0F"
-                    />
-
-                    <polygon
-                        points="410,164 510,204 468,246 368,215"
-                        fill="url(#rockFacetLight)"
-                        opacity="0.45"
-                    />
-
-                    <polygon
-                        points="148,108 214,132 192,195 112,155"
-                        fill="#23262E"
-                        opacity="0.8"
-                    />
-
-                    <polygon
-                        points="510,204 635,244 590,280 468,246"
-                        fill="#171920"
-                    />
-                </svg>
+                </Container>
             </div>
         </section>
     );

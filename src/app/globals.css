@@ -202,11 +202,6 @@ button {
     font: inherit;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
 /* ========================================
    GLOBAL UTILITIES
 ======================================== */
@@ -295,6 +290,29 @@ select:focus:not(:focus-visible) {
     background: var(--color-accent);
 }
 
+@layer base {
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+}
+
+@keyframes scrollPulse {
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translateY(7px);
+        opacity: 0.4;
+    }
+}
+
+.animate-scroll-dot {
+    animation: scrollPulse 2.2s ease-in-out infinite;
+}
 /* ========================================
    RESPONSIVE
 ======================================== */
@@ -323,5 +341,78 @@ select:focus:not(:focus-visible) {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Hero workflow: the cobalt marker visits each stage, then pulses at Launch. */
+.workflow-marker {
+    animation: workflow-travel 12s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    will-change: transform, box-shadow;
+}
+
+@keyframes workflow-travel {
+    0%,
+    5% {
+        transform: translate(-50%, 0);
+        box-shadow:
+            0 0 0 4px rgba(0, 56, 255, 0.1),
+            0 0 16px rgba(0, 56, 255, 0.38);
+    }
+
+    15%,
+    20% {
+        transform: translate(-50%, 62px);
+    }
+
+    30%,
+    35% {
+        transform: translate(-50%, 124px);
+    }
+
+    45%,
+    50% {
+        transform: translate(-50%, 186px);
+    }
+
+    60%,
+    65% {
+        transform: translate(-50%, 248px);
+    }
+
+    75%,
+    82% {
+        transform: translate(-50%, 310px);
+        box-shadow:
+            0 0 0 4px rgba(0, 56, 255, 0.12),
+            0 0 18px rgba(0, 56, 255, 0.42);
+    }
+
+    88% {
+        transform: translate(-50%, 310px) scale(1.35);
+        box-shadow:
+            0 0 0 9px rgba(0, 56, 255, 0.08),
+            0 0 24px rgba(0, 56, 255, 0.48);
+    }
+
+    94% {
+        transform: translate(-50%, 310px) scale(1);
+        box-shadow:
+            0 0 0 4px rgba(0, 56, 255, 0.1),
+            0 0 16px rgba(0, 56, 255, 0.38);
+    }
+
+    100% {
+        transform: translate(-50%, 0);
+        box-shadow:
+            0 0 0 4px rgba(0, 56, 255, 0.1),
+            0 0 16px rgba(0, 56, 255, 0.38);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workflow-marker {
+        animation: none;
+        transform: translate(-50%, 0);
     }
 }
