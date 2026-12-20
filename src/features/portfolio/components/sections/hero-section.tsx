@@ -64,7 +64,7 @@ export default function HeroSection() {
 
                         <Link
                             href="/"
-                            className="group mt-2 inline-flex min-h-14 w-fit items-center gap-4 font-display text-sm text-foreground transition-colors duration-300 hover:text-primary sm:mt-4 sm:gap-5 sm:text-body"
+                            className="group mt-2 inline-flex min-h-14 w-fit items-center gap-4 self-center font-display text-sm text-foreground transition-colors duration-300 hover:text-primary sm:mt-4 sm:self-start sm:gap-5 sm:text-body"
                         >
                             <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2860ff_0%,#1742d4_55%,#0b2a9e_100%)] text-white shadow-[0_8px_24px_-5px_rgba(40,96,255,0.45)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_18px_4px_rgba(40,96,255,0.28),0_12px_30px_-5px_rgba(40,96,255,0.55)] sm:size-14">
                                 <svg
@@ -96,7 +96,7 @@ export default function HeroSection() {
                 <Container>
                     <Link
                         href="#about"
-                        className="pointer-events-auto group mx-auto flex w-fit items-center gap-3.5 focus:outline-none"
+                        className="pointer-events-auto group mx-auto flex w-fit flex-col items-center gap-2 focus:outline-none sm:flex-row sm:gap-3.5"
                     >
                         <span className="flex h-[42px] w-6 items-start justify-center rounded-full border border-foreground/45 bg-white/35 pt-2.5 backdrop-blur-sm transition-colors group-hover:border-primary sm:h-[46px] sm:w-[26px]">
                             <span className="h-1.5 w-1.5 animate-scroll-dot rounded-full bg-foreground/80 transition-colors group-hover:bg-primary" />
